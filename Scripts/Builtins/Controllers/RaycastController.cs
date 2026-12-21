@@ -156,12 +156,12 @@ namespace OneHamsa.Dexterity.Builtins
         {
             // Cache all instance IDs of transforms
             var childReceiverIds = root.GetComponentsInChildren<IRaycastReceiver>(true)
-                .Select(r => ((Component)r).GetInstanceID())
+                .Select(r => ((Component)r).GetEntityId())
                 .ToHashSet();
 
             bool Filter(IRaycastReceiver r)
             {
-                var id = ((Component)r).GetInstanceID();
+                var id = ((Component)r).GetEntityId();
                 if (childReceiverIds.Contains(id) || (orFilter != null && orFilter(r)))
                     return true;
 
@@ -175,14 +175,14 @@ namespace OneHamsa.Dexterity.Builtins
         {
             // cache all instance IDs of transforms
             var childReceiverIds = root.GetComponentsInChildren<IRaycastReceiver>(true)
-                .Select(r => ((Component)r).GetInstanceID())
+                .Select(r => ((Component)r).GetEntityId())
                 .ToHashSet();
 
             return Filter;
 
             bool Filter(IRaycastReceiver r)
             {
-                var id = ((Component)r).GetInstanceID();
+                var id = ((Component)r).GetEntityId();
                 if (childReceiverIds.Contains(id))
                     return false;
 
