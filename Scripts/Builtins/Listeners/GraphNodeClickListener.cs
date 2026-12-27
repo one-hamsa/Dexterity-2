@@ -56,6 +56,7 @@ namespace OneHamsa.Dexterity.Builtins
         // (GraphNodeLongPressListener) call base.OnEnable/OnDisable.
         protected virtual void OnEnable()
         {
+            ClearPressReleasedWhileDisabled();
             if (node != null) node.onInputsMayHaveChanged += OnPressMayHaveChanged;
         }
         protected virtual void OnDisable()

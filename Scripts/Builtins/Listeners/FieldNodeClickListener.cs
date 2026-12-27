@@ -62,6 +62,7 @@ namespace OneHamsa.Dexterity.Builtins
             if (!string.IsNullOrEmpty(settings.visibleFieldName))
                 visibleField = node.GetOutputField(settings.visibleFieldName);
 
+            ClearPressReleasedWhileDisabled();
             pressedField.onValueChanged += HandlePress;
         }
 

@@ -59,6 +59,16 @@ namespace OneHamsa.Dexterity.Builtins
         protected abstract bool IsHidden();
 
         /// <summary>
+        /// Subclasses call this from OnEnable, once their input is readable. A release that happens while the
+        /// listener is disabled is not observed (e.g. a menu that its own long press closes), and a press still
+        /// recorded from before would make <see cref="OnPressMayHaveChanged"/> skip the next press-down.
+        /// </summary>
+        protected void ClearPressReleasedWhileDisabled()
+        {
+            _lastPressed = _lastPressed && IsPressed();
+        }
+
+        /// <summary>
         /// Subclasses call this when the press signal MIGHT have changed.
         /// Fires <see cref="onPressDown"/>/<see cref="onPressUp"/>/<see cref="onClick"/> as appropriate;
         /// suppressed entirely while disabled or hidden.
